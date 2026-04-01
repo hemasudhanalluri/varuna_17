@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Groundwater Resource Evaluation</title>
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">DWLR Monitoring Dashboard</p>
+                <h1>Real-time Groundwater Resource Evaluation using simulated DWLR data</h1>
+                <p class="hero-copy">
+                    Track groundwater level, recharge, extraction pressure, and active low-level alerts with live dashboard updates.
+                </p>
+            </div>
+            <div class="hero-meta">
+                <span id="sensor-id">Sensor: --</span>
+                <span id="last-updated">Updated: --</span>
+            </div>
+        </header>
+
+        <section id="alert-banner" class="alert-banner hidden"></section>
+
+        <section class="stats-grid">
+            <article class="card accent">
+                <p>Water Level</p>
+                <h2 id="water-level">--</h2>
+                <span>meters</span>
+            </article>
+            <article class="card">
+                <p>Status</p>
+                <h2 id="status-pill" class="status-pill neutral">--</h2>
+                <span id="trend">Trend: --</span>
+            </article>
+            <article class="card">
+                <p>Aquifer Health</p>
+                <h2 id="aquifer-health">--</h2>
+                <span>index / 100</span>
+            </article>
+            <article class="card">
+                <p>Recharge vs Extraction</p>
+                <h2 id="recharge-extraction">--</h2>
+                <span>mm</span>
+            </article>
+        </section>
+
+        <section class="details-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <h3>Groundwater Level Trend</h3>
+                    <button id="simulate-btn" type="button">Simulate New Reading</button>
+                </div>
+                <canvas id="level-chart"></canvas>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Recharge and Extraction</h3>
+                        <p>Latest operational pressure on the aquifer</p>
+                    </div>
+                </div>
+                <canvas id="flow-chart"></canvas>
+            </article>
+        </section>
+
+        <section class="details-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>System Snapshot</h3>
+                        <p>Monitoring and sensor diagnostics</p>
+                    </div>
+                </div>
+                <div class="mini-metrics">
+                    <div><span>Smoothed Level</span><strong id="smoothed-level">--</strong></div>
+                    <div><span>24h Change</span><strong id="daily-change">--</strong></div>
+                    <div><span>Battery</span><strong id="battery">--</strong></div>
+                    <div><span>Temperature</span><strong id="temperature">--</strong></div>
+                </div>
+            </article>
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Readings</h3>
+                        <p>Latest DWLR observations</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Level (m)</th>
+                                <th>Recharge (mm)</th>
+                                <th>Extraction (mm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="readings-body"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <script src="./assets/app.js"></script>
+</body>
+</html>

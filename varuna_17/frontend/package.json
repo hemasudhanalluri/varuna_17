@@ -1,0 +1,9 @@
+{
+  "name": "groundwater-monitoring-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "serve -s public"
+  },
+  "dependencies": {}
+}

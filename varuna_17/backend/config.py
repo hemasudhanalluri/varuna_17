@@ -1,0 +1,18 @@
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+DATA_FILE = DATA_DIR / "groundwater_data.csv"
+
+API_HOST = "0.0.0.0"
+API_PORT = 5000
+DEBUG = True
+
+SAFE_THRESHOLD_M = 12.5
+WARNING_THRESHOLD_M = 10.5
+CRITICAL_THRESHOLD_M = 9.0
+
+DEFAULT_SENSOR_ID = "DWLR-17"
+SIMULATION_STEP_MINUTES = 15
+SAMPLE_POINTS = 288
